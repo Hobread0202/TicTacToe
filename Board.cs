@@ -9,9 +9,10 @@ namespace Test
 {
     internal class Board
     {
-        char[] board = { '1', '2', '3', '4', '5', '6', '7', '8', '9' };
+        public char[] board = { '1', '2', '3', '4', '5', '6', '7', '8', '9' };
+        
          
-        public void createBoard()
+        public void CreateBoard()
         {
             Console.Clear();
             Console.WriteLine();
@@ -28,5 +29,6 @@ namespace Test
             Console.WriteLine("               |_____|_____|_____|                 ");            
             Console.WriteLine();
         }
+        
     }
 }
