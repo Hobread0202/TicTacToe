@@ -29,6 +29,8 @@ namespace Test
                 Player player = new Player();
                 Computer computer = new Computer();
 
+                int turn = 0;   //턴 카운트
+
                 while (true)
                 {                    
                     board.CreateBoard();
@@ -56,13 +58,31 @@ namespace Test
                         else
                         {
                             player.PlayerPick(board, num);
+                            turn++;
                             if (player.PlayerWin(board,'O'))
                             {
                                 board.CreateBoard();
                                 Console.WriteLine("승리하셨습니다");
                                 break;
                             }
+                            else if (turn == 9)
+                            {
+                                board.CreateBoard();
+                                Console.WriteLine("무승부입니다");
+                                break;
+                            }
+
                             computer.ComputerPick(board);
+                            turn++;
+                            if (player.PlayerWin(board, 'X'))   //플레이어 승리확인 조건만 바꿔서 재활용
+                            {
+                                board.CreateBoard();
+                                Console.WriteLine("패배하셨습니다");
+                                break;
+                            }
+                            
+
+                            
                         }
                     }
                     

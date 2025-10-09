@@ -12,21 +12,44 @@ namespace Test
         {
             board.board[num - 1] = 'O';
         }
-        public bool PlayerWin(Board board,char xo)
+        public bool PlayerWin(Board board,char checkChar)
         {
-            // 가로 체크
-            if (board.board[0] == xo && board.board[1] == xo && board.board[2] == xo) return true;
-            if (board.board[3] == xo && board.board[4] == xo && board.board[5] == xo) return true;
-            if (board.board[6] == xo && board.board[7] == xo && board.board[8] == xo) return true;
+            // 가로
+            if (board.board[0] == checkChar && board.board[1] == checkChar && board.board[2] == checkChar)
+            {
+                return true;
+            }
+            else if (board.board[3] == checkChar && board.board[4] == checkChar && board.board[5] == checkChar)
+            {
+                return true;
+            }
+            else if (board.board[6] == checkChar && board.board[7] == checkChar && board.board[8] == checkChar)
+            {
+                return true;
+            }
+            // 세로
+            else if (board.board[0] == checkChar && board.board[3] == checkChar && board.board[6] == checkChar)
+            {
+                return true;
+            }
+            else if (board.board[1] == checkChar && board.board[4] == checkChar && board.board[7] == checkChar)
+            {
+                return true;
+            }
+            else if (board.board[2] == checkChar && board.board[5] == checkChar && board.board[8] == checkChar)
+            {
+                return true;
+            }
 
-            // 세로 체크
-            if (board.board[0] == xo && board.board[3] == xo && board.board[6] == xo) return true;
-            if (board.board[1] == xo && board.board[4] == xo && board.board[7] == xo) return true;
-            if (board.board[2] == xo && board.board[5] == xo && board.board[8] == xo) return true;
-
-            // 대각선 체크
-            if (board.board[0] == xo && board.board[4] == xo && board.board[8] == xo) return true;
-            if (board.board[2] == xo && board.board[4] == xo && board.board[6] == xo) return true;
+            // 대각선
+            else if (board.board[0] == checkChar && board.board[4] == checkChar && board.board[8] == checkChar)
+            {
+                return true;
+            }
+            else if (board.board[2] == checkChar && board.board[4] == checkChar && board.board[6] == checkChar)
+            {
+                return true;
+            }
 
             return false;
         }
